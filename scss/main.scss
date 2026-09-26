@@ -3,6 +3,7 @@
 @font-face { font-family: "Red Rose"; src: url("./assets/fonts/red-rose-bold.woff2") format("woff2"); font-weight: 700; }
 @font-face { font-family: "Orbitron"; src: url("./assets/fonts/orbitron-regular.woff2") format("woff2"); font-weight: 400; }
 @font-face { font-family: "Klee One"; src: url("./assets/fonts/klee-one-semibold.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Figtree"; src: url("./assets/fonts/figtree-variable.ttf") format("truetype"); font-weight: 300 900; font-style: normal; font-display: swap; }
 
 $ink: #292c2b;
 $paper: #ffffff;
@@ -91,7 +92,7 @@ button { font: inherit; }
 .settings {
   height: calc(100svh - clamp(7.5rem, 18vh, 10.5rem));
   min-height: 0;
-  overflow: hidden;
+  overflow: auto;
   padding: 1rem clamp(1.25rem, 5vw, 5rem) clamp(1.5rem, 4vh, 3rem);
   color: $ink;
   background: $paper;
@@ -108,7 +109,7 @@ button { font: inherit; }
   gap: clamp(0.75rem, 2vh, 1.5rem) 5rem;
   min-height: 0;
 
-  &__options { display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 6rem); min-height: 0; }
+  &__options { display: flex; flex-direction: column; gap: clamp(1.5rem, 3vh, 2.5rem); min-height: 0; }
   &__preview-column { display: flex; flex-direction: column; align-items: flex-end; gap: 1.5rem; min-width: 0; }
   &__actions {
     display: flex;
@@ -137,6 +138,7 @@ button { font: inherit; }
 }
 
 .option-group {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -190,6 +192,13 @@ button { font: inherit; }
   }
 }
 
+:is(.game, .exit-dialog, .result-overlay) {
+  &[data-theme="code-vibes"] { --theme-font: "Red Rose", Georgia, serif; }
+  &[data-theme="gaming"] { --theme-font: "Orbitron", sans-serif; }
+  &[data-theme="da-projects"] { --theme-font: "Figtree", Arial, sans-serif; }
+  &[data-theme="food"] { --theme-font: "Klee One", cursive; }
+}
+
 .game {
   --surface-text: #247f9d;
   --board-background: #ffffff;
@@ -197,12 +206,11 @@ button { font: inherit; }
   --card-back-color: #5aacc6;
   --card-back-background: #247f9d;
   --card-aspect-ratio: 1;
-  --theme-font: "Almarai", Arial, sans-serif;
 
   &[data-theme="code-vibes"] { --surface-text: #ffffff; --board-background: #2d2f2e; --status-background: #405251; --card-back-color: #91e4d4; --card-back-background: linear-gradient(145deg, #4fd5c4, #24998f); }
-  &[data-theme="gaming"] { --surface-text: #ffffff; --board-background: #29566a; --status-background: #596681; --card-back-color: #ef0b72; --card-back-background: linear-gradient(145deg, #ef0b72, #731a58); --card-aspect-ratio: 129 / 144; --theme-font: "Orbitron", sans-serif; }
+  &[data-theme="gaming"] { --surface-text: #ffffff; --board-background: #29566a; --status-background: #596681; --card-back-color: #ef0b72; --card-back-background: linear-gradient(145deg, #ef0b72, #731a58); --card-aspect-ratio: 129 / 144; }
   &[data-theme="da-projects"] { --card-aspect-ratio: 120 / 100; }
-  &[data-theme="food"] { --surface-text: #ad5200; --board-background: #ffffff; --status-background: #f1e5d8; --card-back-color: #ffaf72; --card-back-background: #fb8127; --theme-font: "Klee One", cursive; }
+  &[data-theme="food"] { --surface-text: #ad5200; --board-background: #ffffff; --status-background: #f1e5d8; --card-back-color: #ffaf72; --card-back-background: #fb8127; }
 }
 
 .settings-preview {
@@ -307,13 +315,39 @@ button { font: inherit; }
 .game[data-theme="code-vibes"] {
   .game-status { background: transparent; }
   .game-status__scores {
-    gap: 1.5rem;
-    padding: 0.8rem 1.25rem;
+    gap: 20px;
+    padding: 20px;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
     border-radius: 0;
     background: var(--status-background);
   }
-  .game-status__scores .score { gap: 0.35rem; }
+  .game-status__scores .score { gap: 0.35rem; min-height: 30px; font-size: 24px; }
   .game-status__scores .score__name { display: inline; }
+  .current-player-label { font-size: 26px; flex-wrap: wrap; justify-content: center; min-width: 0; }
+}
+
+.game[data-theme="gaming"] {
+  .game-status .standard-player-symbol { width: 25px; height: 38px; }
+  .game-status__scores { padding-inline: 16px; gap: 40px; }
+  .current-player-label { font-size: 32px; flex-wrap: wrap; justify-content: center; min-width: 0; }
+  .player-badge { width: 25px; height: 38px; }
+}
+
+.game[data-theme="da-projects"] {
+  .game-status .standard-player-symbol { width: 18px; height: 36px; }
+  .game-status__scores { padding-inline: 16px; gap: 40px; }
+  .current-player-label { font-size: 32px; flex-wrap: wrap; justify-content: center; min-width: 0; }
+  .player-badge { width: 18px; height: 36px; }
+}
+
+.game[data-theme="food"] {
+  .standard-player-symbol { width: 20px; height: 25px; }
+  .game-status__scores { padding-inline: 16px; gap: 40px; }
+  .game-status__scores .score { min-height: 38px; }
+  .current-player-label { font-size: 32px; flex-wrap: wrap; justify-content: center; min-width: 0; }
+  .player-badge { width: 20px; height: 38px; }
 }
 
 .exit-button {
@@ -385,6 +419,17 @@ button { font: inherit; }
 
 .game[data-theme="gaming"] .memory-card__back svg { display: none; }
 
+// The 129 x 144 exports contain a 105 x 120 card face starting at (6, 6).
+.game[data-theme="gaming"] .memory-card__front img {
+  position: absolute;
+  left: calc(-100% * 6 / 105);
+  top: calc(-100% * 6 / 120);
+  width: calc(100% * 129 / 105);
+  height: calc(100% * 144 / 120);
+  max-width: none;
+  object-fit: fill;
+}
+
 .game[data-theme="code-vibes"] .memory-card,
 .game[data-theme="food"] .memory-card { border-radius: 0; }
 
@@ -437,7 +482,7 @@ button { font: inherit; }
 
 .game-over-card {
   width: min(100%, 80rem);
-  h2 { margin: 0 0 clamp(3rem, 9vh, 6rem); color: var(--game-over-title); font-family: "Red Rose", Georgia, serif; font-size: clamp(4rem, 9vw, 8rem); line-height: 0.9; text-transform: uppercase; text-shadow: 0 0.5rem 0.35rem rgba(0, 0, 0, 0.25); white-space: nowrap; }
+  h2 { margin: 0 0 clamp(3rem, 9vh, 6rem); color: var(--game-over-title); font-family: inherit; font-size: clamp(4rem, 9vw, 8rem); line-height: 0.9; text-transform: uppercase; text-shadow: 0 0.5rem 0.35rem rgba(0, 0, 0, 0.25); white-space: nowrap; }
   h2:focus { outline: none; }
   p { margin: 0 0 1.25rem; font-size: clamp(1.35rem, 2.8vw, 2.2rem); }
 }
@@ -479,7 +524,6 @@ button { font: inherit; }
   --dialog-background: #edf2f4;
   --dialog-color: #29566a;
   --dialog-radius: 20px;
-  --dialog-font: "Almarai", Arial, sans-serif;
   --dialog-title-size: 1.55rem;
   --dialog-actions-gap: 1.5rem;
   --dialog-button-height: 43px;
@@ -499,7 +543,7 @@ button { font: inherit; }
   overflow: visible;
   color: var(--dialog-color);
   background: transparent;
-  font-family: var(--dialog-font);
+  font-family: var(--theme-font);
 
   &[data-theme="code-vibes"] {
     --dialog-width: 539px;
@@ -524,7 +568,6 @@ button { font: inherit; }
     --dialog-width: 481px;
     --dialog-color: #29566a;
     --dialog-radius: 22px;
-    --dialog-font: "Orbitron", sans-serif;
     --dialog-title-size: 1.55rem;
     --dialog-actions-gap: 1.5rem;
     --dialog-button-height: 44px;
@@ -544,7 +587,6 @@ button { font: inherit; }
     --dialog-background: #f7f7f7;
     --dialog-color: #ad5200;
     --dialog-radius: 20px;
-    --dialog-font: "Klee One", cursive;
     --dialog-title-size: 1.65rem;
     --dialog-actions-gap: 1.4rem;
     --dialog-button-height: 48px;
@@ -749,7 +791,14 @@ button { font: inherit; }
   outline-offset: 3px;
 }
 
+@media (max-width: 1100px) {
+  .game[data-theme="code-vibes"] .game-status { grid-template-columns: 1fr; justify-items: center; }
+  .game[data-theme="code-vibes"] .exit-button { justify-self: center; }
+}
+
 @media (max-width: 900px) {
+  .game:is([data-theme="gaming"], [data-theme="da-projects"], [data-theme="food"]) .game-status { grid-template-columns: 1fr; justify-items: center; }
+  .game:is([data-theme="gaming"], [data-theme="da-projects"], [data-theme="food"]) .exit-button { justify-self: center; }
   .settings-header { height: auto; }
   .settings { height: auto; min-height: 100svh; overflow: visible; }
   .settings-form { grid-template-columns: 1fr; }
