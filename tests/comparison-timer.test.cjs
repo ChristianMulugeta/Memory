@@ -15,6 +15,7 @@ function setup(matched) {
   let nextId = 0;
   const element = {
     addEventListener() {},
+    getAnimations() { return []; },
     close() { this.open = false; },
     dataset: {},
     open: false,
@@ -30,7 +31,6 @@ function setup(matched) {
           theme: 'food',
           player: 'blue',
           boardSize: '4x4',
-          layout: 'light',
         };
         return values[name] ?? null;
       }
@@ -102,6 +102,20 @@ test('canceling the exit dialog continues a pending comparison', () => {
   assert.equal(game.run('boardLocked'), false);
 });
 
+test('clicking outside the exit dialog content continues the game', () => {
+  const game = setup(false);
+  game.run(`
+    EXIT_DIALOG_CONTENT.getBoundingClientRect = () => ({ left: 100, right: 200, top: 100, bottom: 200 });
+    openExitDialog();
+    handleExitDialogBackdropClick({ clientX: 150, clientY: 150 });
+  `);
+  assert.equal(game.run('EXIT_DIALOG.open'), true);
+  game.run('handleExitDialogBackdropClick({ clientX: 50, clientY: 50 })');
+  assert.equal(game.run('EXIT_DIALOG.open'), false);
+  assert.equal(game.run('exitDialogOpen'), false);
+  assert.equal(game.pending.size, 1);
+});
+
 test('last pair can finish while the exit dialog is open', () => {
   const game = setup(true);
   game.run(`
@@ -116,6 +130,32 @@ test('last pair can finish while the exit dialog is open', () => {
   assert.equal(game.run('exitDialogOpen'), true);
   game.run('continueGame()');
   assert.equal(game.run('exitDialogOpen'), false);
+});
+
+test('continuing reverses the animation and keeps the modal open until it finishes', async () => {
+  const game = setup(false);
+  game.run(`
+    let finishAnimation;
+    let reverseCount = 0;
+    let cancelPrevented = false;
+    const animation = {
+      playbackRate: 1,
+      reverse() { this.playbackRate = -1; reverseCount++; },
+      finished: new Promise(resolve => { finishAnimation = resolve; }),
+    };
+    EXIT_DIALOG_CONTENT.getAnimations = () => [animation];
+    openExitDialog();
+    continueGame({ preventDefault() { cancelPrevented = true; } });
+    continueGame();
+  `);
+  assert.equal(game.run('cancelPrevented'), true);
+  assert.equal(game.run('reverseCount'), 1);
+  assert.equal(game.run('EXIT_DIALOG.open && exitDialogOpen'), true);
+  await game.run('finishAnimation(); animation.finished');
+  assert.equal(game.run('EXIT_DIALOG.open'), false);
+  assert.equal(game.run('exitDialogOpen'), false);
+  game.flush();
+  assert.equal(game.run('activePlayer'), 'orange');
 });
 
 for (const matched of [true, false]) {
@@ -157,15 +197,13 @@ for (const matched of [true, false]) {
   });
 }
 
-for (const layout of ['light', 'dark']) {
-  for (const player of ['blue', 'orange']) {
-    test(`${player} starts with the ${layout} layout`, () => {
-      const game = setup(false);
-      game.run(`resetGameState("${player}")`);
-      assert.equal(game.run('activePlayer'), player);
-      assert.equal(game.run('scores.blue + scores.orange'), 0);
-    });
-  }
+for (const player of ['blue', 'orange']) {
+  test(`${player} can start the game`, () => {
+    const game = setup(false);
+    game.run(`resetGameState("${player}")`);
+    assert.equal(game.run('activePlayer'), player);
+    assert.equal(game.run('scores.blue + scores.orange'), 0);
+  });
 }
 
 test('result text distinguishes a win from a draw', () => {

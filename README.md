@@ -1,6 +1,6 @@
 # Memory
 
-Ein responsives Memory-Spiel für zwei Personen. Vor einer Runde lassen sich Theme, Startspieler, Spielfeldgröße und helles oder dunkles Layout auswählen.
+Ein responsives Memory-Spiel für zwei Personen. Vor einer Runde lassen sich Theme, Startspieler und Spielfeldgröße auswählen.
 
 ## Live-Demo
 
@@ -58,4 +58,4 @@ Für die Veröffentlichung wird der **Inhalt** von `dist/` in das Webverzeichnis
 
 ## Optionale Erweiterungen
 
-Über die Pflichtanforderungen hinaus enthält das Projekt vier Themes, drei Spielfeldgrößen, zwei Layouts, lokale Schriftarten, eine responsive Darstellung, reduzierte Animationen bei entsprechender Systemeinstellung, eine Ergebnisanzeige mit Konfetti sowie einen automatisierten Regressionstest für verzögerte Kartenvergleiche.
+Über die Pflichtanforderungen hinaus enthält das Projekt vier Themes, drei Spielfeldgrößen, lokale Schriftarten, eine responsive Darstellung, reduzierte Animationen bei entsprechender Systemeinstellung, eine Ergebnisanzeige mit Konfetti sowie einen automatisierten Regressionstest für verzögerte Kartenvergleiche.

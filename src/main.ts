@@ -2,7 +2,6 @@ import type {
   BoardSize,
   CardMotif,
   GameSettings,
-  Layout,
   MemoryCard,
   PlayerColor,
   Screen,
@@ -27,17 +26,15 @@ const PLAY_BUTTON: HTMLButtonElement | null = document.querySelector("#play-butt
 const BACK_BUTTON: HTMLButtonElement | null = document.querySelector("#back-button");
 const SETTINGS_FORM: HTMLFormElement | null = document.querySelector("#settings-form");
 const SETTINGS_FEEDBACK: HTMLElement | null = document.querySelector("#settings-feedback");
-const SETTINGS_PREVIEW: HTMLElement | null = document.querySelector("#settings-preview");
-const PREVIEW_MOTIF: HTMLElement | null = document.querySelector("#preview-motif");
-const PREVIEW_PLAYER: HTMLElement | null = document.querySelector("#preview-player");
+const SETTINGS_PREVIEW_IMAGE: HTMLImageElement | null = document.querySelector("#settings-preview-image");
 const SELECTED_THEME: HTMLElement | null = document.querySelector("#selected-theme");
 const SELECTED_PLAYER: HTMLElement | null = document.querySelector("#selected-player");
 const SELECTED_BOARD_SIZE: HTMLElement | null = document.querySelector("#selected-board-size");
-const SELECTED_LAYOUT: HTMLElement | null = document.querySelector("#selected-layout");
 const GAME_BOARD: HTMLElement | null = document.querySelector("#game-board");
 const CARD_TEMPLATE: HTMLTemplateElement | null = document.querySelector("#card-template");
 const EXIT_BUTTON: HTMLButtonElement | null = document.querySelector("#exit-button");
 const EXIT_DIALOG: HTMLDialogElement | null = document.querySelector("#exit-dialog");
+const EXIT_DIALOG_CONTENT: HTMLElement | null = document.querySelector(".exit-dialog__content");
 const BACK_TO_GAME_BUTTON: HTMLButtonElement | null = document.querySelector("#back-to-game-button");
 const CONFIRM_EXIT_BUTTON: HTMLButtonElement | null = document.querySelector("#confirm-exit-button");
 const CURRENT_PLAYER: HTMLElement | null = document.querySelector("#current-player");
@@ -60,6 +57,7 @@ let boardLocked: boolean = false;
 let comparisonTimer: number | null = null;
 let resultTimer: number | null = null;
 let exitDialogOpen: boolean = false;
+let exitDialogClosing: boolean = false;
 
 /**
  * Reads a valid theme from the form data.
@@ -96,17 +94,6 @@ function readBoardSize(data: FormData): BoardSize | null {
 }
 
 /**
- * Reads a valid layout from the form data.
- * @param data - The current settings form data.
- * @returns The selected layout or null for an invalid value.
- */
-function readLayout(data: FormData): Layout | null {
-  const VALUE: FormDataEntryValue | null = data.get("layout");
-  if (VALUE === "light" || VALUE === "dark") return VALUE;
-  return null;
-}
-
-/**
  * Reads and validates all settings form values.
  * @returns The selected game settings or null if one value is invalid.
  */
@@ -116,36 +103,32 @@ function readSettings(): GameSettings | null {
   const THEME: Theme | null = readTheme(DATA);
   const PLAYER: PlayerColor | null = readPlayer(DATA);
   const BOARD_SIZE: BoardSize | null = readBoardSize(DATA);
-  const LAYOUT: Layout | null = readLayout(DATA);
-  if (!THEME || !PLAYER || !BOARD_SIZE || !LAYOUT) return null;
-  return { theme: THEME, player: PLAYER, boardSize: BOARD_SIZE, layout: LAYOUT };
+  if (!THEME || !PLAYER || !BOARD_SIZE) return null;
+  return { theme: THEME, player: PLAYER, boardSize: BOARD_SIZE };
 }
 
 /**
- * Applies a theme and layout to one visible area.
+ * Applies a theme to one visible area.
  * @param element - The preview or game element.
  * @param settings - The appearance settings to apply.
  * @returns Nothing.
  */
-function applyAppearance(element: HTMLElement | null, settings: GameSettings): void {
+function applyTheme(element: HTMLElement | null, settings: GameSettings): void {
   if (!element) return;
-  element.dataset.layout = settings.layout;
   element.dataset.theme = settings.theme;
 }
 
-/**
- * Replaces the motif shown on the front preview card.
- * @param theme - The theme that should be previewed.
- * @returns Nothing.
- */
+const THEME_PREVIEW_IMAGES: Record<Theme, string> = {
+  "code-vibes": "./img/settings-preview/Theme%20Visual%20(3).png",
+  gaming: "./img/settings-preview/Theme%20Visual%20(2).png",
+  "da-projects": "./img/settings-preview/Theme%20Visual%20(1).png",
+  food: "./img/settings-preview/Theme%20Visual.png",
+};
+
 function updatePreviewImage(theme: Theme): void {
-  if (!PREVIEW_MOTIF) return;
-  const FIRST_MOTIF: CardMotif | undefined = getMotifs(theme)[0];
-  if (!FIRST_MOTIF) return;
-  const IMAGE: HTMLImageElement = document.createElement("img");
-  IMAGE.src = FIRST_MOTIF.value;
-  IMAGE.alt = FIRST_MOTIF.label;
-  PREVIEW_MOTIF.replaceChildren(IMAGE);
+  if (!SETTINGS_PREVIEW_IMAGE) return;
+  SETTINGS_PREVIEW_IMAGE.src = THEME_PREVIEW_IMAGES[theme];
+  SETTINGS_PREVIEW_IMAGE.alt = `${getThemeName(theme)} theme preview`;
 }
 
 /**
@@ -170,7 +153,6 @@ function updateSelectionSummary(settings: GameSettings): void {
   if (SELECTED_THEME) SELECTED_THEME.textContent = getThemeName(settings.theme);
   if (SELECTED_PLAYER) SELECTED_PLAYER.textContent = settings.player === "blue" ? "Blue" : "Orange";
   if (SELECTED_BOARD_SIZE) SELECTED_BOARD_SIZE.textContent = `${CARD_COUNT} cards`;
-  if (SELECTED_LAYOUT) SELECTED_LAYOUT.textContent = settings.layout === "light" ? "Light" : "Dark";
 }
 
 /**
@@ -182,11 +164,8 @@ function updatePreview(previewTheme?: Theme): void {
   const SETTINGS: GameSettings | null = readSettings();
   if (!SETTINGS) return;
   const THEME: Theme = previewTheme ?? SETTINGS.theme;
-  const PREVIEW_SETTINGS: GameSettings = { ...SETTINGS, theme: THEME };
-  applyAppearance(SETTINGS_PREVIEW, PREVIEW_SETTINGS);
   updatePreviewImage(THEME);
   updateSelectionSummary(SETTINGS);
-  if (PREVIEW_PLAYER) PREVIEW_PLAYER.className = `player-badge preview-player--${SETTINGS.player}`;
 }
 
 /**
@@ -301,7 +280,8 @@ function renderBoard(settings: GameSettings): void {
   if (!GAME_BOARD) return;
   deck = createDeck(settings);
   GAME_BOARD.style.setProperty("--board-columns", String(BOARD_COLUMNS[settings.boardSize]));
-  applyAppearance(GAME_SCREEN, settings);
+  applyTheme(GAME_SCREEN, settings);
+  applyTheme(EXIT_DIALOG, settings);
   GAME_BOARD.replaceChildren();
   for (const CARD of deck) appendCard(CARD);
   updateStatus();
@@ -312,6 +292,7 @@ function renderBoard(settings: GameSettings): void {
  * @returns Nothing.
  */
 function updateStatus(): void {
+  if (GAME_SCREEN) GAME_SCREEN.dataset.currentPlayer = activePlayer;
   if (CURRENT_PLAYER) {
     CURRENT_PLAYER.className = `player-badge score--${activePlayer}`;
     const LABEL: HTMLElement | null = CURRENT_PLAYER.querySelector("span");
@@ -390,7 +371,7 @@ function finishGame(): void {
   if (FINAL_BLUE_SCORE) FINAL_BLUE_SCORE.textContent = String(scores.blue);
   if (FINAL_ORANGE_SCORE) FINAL_ORANGE_SCORE.textContent = String(scores.orange);
   if (RESULT_DIALOG) RESULT_DIALOG.dataset.stage = "game-over";
-  if (gameSettings) applyAppearance(RESULT_DIALOG, gameSettings);
+  if (gameSettings) applyTheme(RESULT_DIALOG, gameSettings);
   if (RESULT_DIALOG && !RESULT_DIALOG.open) RESULT_DIALOG.showModal();
   GAME_OVER_TITLE?.focus();
   cancelResultTimer();
@@ -550,16 +531,39 @@ function openSettings(): void {
  * @returns Nothing.
  */
 function openExitDialog(): void {
-  if (!EXIT_DIALOG) return;
+  if (!EXIT_DIALOG || EXIT_DIALOG.open) return;
+  exitDialogClosing = false;
   exitDialogOpen = true;
   EXIT_DIALOG.showModal();
 }
 
 /**
- * Closes the exit dialog and continues the same round.
+ * Reverses the theme animation before continuing the same round.
+ * @param event - The button click or dialog cancel event.
  * @returns Nothing.
  */
-function continueGame(): void {
+function continueGame(event?: Event): void {
+  event?.preventDefault();
+  if (!EXIT_DIALOG?.open || exitDialogClosing) return;
+  const ANIMATION: Animation | undefined = EXIT_DIALOG_CONTENT?.getAnimations()[0];
+  if (!ANIMATION) {
+    finishContinueGame();
+    return;
+  }
+  exitDialogClosing = true;
+  ANIMATION.reverse();
+  // Keep the modal active until the reverse animation has finished.
+  void ANIMATION.finished.then(finishContinueGame, (): void => {
+    if (EXIT_DIALOG?.open) finishContinueGame();
+  });
+}
+
+/**
+ * Restores play and focus after the exit dialog animation.
+ * @returns Nothing.
+ */
+function finishContinueGame(): void {
+  exitDialogClosing = false;
   exitDialogOpen = false;
   EXIT_DIALOG?.close();
   if (RESULT_DIALOG?.open) {
@@ -568,6 +572,23 @@ function continueGame(): void {
     return;
   }
   EXIT_BUTTON?.focus();
+}
+
+/**
+ * Closes the exit dialog when its backdrop is clicked.
+ * @param event - The dialog click event.
+ * @returns Nothing.
+ */
+function handleExitDialogBackdropClick(event: MouseEvent): void {
+  if (!EXIT_DIALOG?.open || !EXIT_DIALOG_CONTENT) return;
+  const CONTENT_RECT: DOMRect = EXIT_DIALOG_CONTENT.getBoundingClientRect();
+  const CLICKED_CONTENT: boolean =
+    event.clientX >= CONTENT_RECT.left &&
+    event.clientX <= CONTENT_RECT.right &&
+    event.clientY >= CONTENT_RECT.top &&
+    event.clientY <= CONTENT_RECT.bottom;
+
+  if (!CLICKED_CONTENT) continueGame();
 }
 
 /**
@@ -641,6 +662,7 @@ function registerEvents(): void {
   BACK_TO_GAME_BUTTON?.addEventListener("click", continueGame);
   CONFIRM_EXIT_BUTTON?.addEventListener("click", confirmExit);
   EXIT_DIALOG?.addEventListener("cancel", continueGame);
+  EXIT_DIALOG?.addEventListener("click", handleExitDialogBackdropClick);
   RESULT_HOME_BUTTON?.addEventListener("click", returnHome);
   RESULT_DIALOG?.addEventListener("cancel", keepResultOpen);
   GAME_BOARD?.addEventListener("click", handleBoardClick);

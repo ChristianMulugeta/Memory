@@ -21,7 +21,8 @@
           <p class="home__eyebrow">It’s play time.</p>
           <h1 id="home-title" class="home__title">Ready to play?</h1>
           <button id="play-button" class="play-button" type="button">
-            <img src="./assets/original-icons/home-play-btn/home-play-button.png" alt="" />
+            <img class="play-button__default" src="./assets/original-icons/home-play-btn/home-play-button.png" alt="" />
+            <img class="play-button__hover" src="./assets/original-icons/home-play-btn/home-play-btn-hover.png" alt="" />
             <span class="visually-hidden">Play</span>
           </button>
         </div>
@@ -52,37 +53,27 @@
                 <label><input type="radio" name="boardSize" value="6x6" /> 36 cards</label>
               </fieldset>
 
-              <fieldset class="option-group">
-                <legend><svg aria-hidden="true"><use href="./assets/icons.svg#layout"></use></svg>Layout</legend>
-                <label><input type="radio" name="layout" value="light" checked /> Light</label>
-                <label><input type="radio" name="layout" value="dark" /> Dark</label>
-              </fieldset>
             </div>
 
-            <aside id="settings-preview" class="settings-preview" data-layout="light" data-theme="da-projects" aria-label="Preview of the selected settings">
-              <div class="settings-preview__status">
-                <span class="score score--orange"><svg class="standard-player-symbol" aria-hidden="true"><use href="./assets/icons.svg#pawn"></use></svg><img class="code-vibes-player-symbol" src="./assets/original-icons/code-vibes-player-symbol/player-orange.png" alt="" /> 0</span>
-                <span class="score score--blue"><svg class="standard-player-symbol" aria-hidden="true"><use href="./assets/icons.svg#pawn"></use></svg><img class="code-vibes-player-symbol" src="./assets/original-icons/code-vibes-player-symbol/player-blue.png" alt="" /> 0</span>
-                <span class="current-player-label">Current player: <strong id="preview-player" class="player-badge preview-player--blue"><svg class="standard-player-symbol" aria-hidden="true"><use href="./assets/icons.svg#pawn"></use></svg><img class="code-vibes-player-symbol code-vibes-player-symbol--blue" src="./assets/original-icons/code-vibes-player-symbol/player-blue.png" alt="" /><img class="code-vibes-player-symbol code-vibes-player-symbol--orange" src="./assets/original-icons/code-vibes-player-symbol/player-orange.png" alt="" /></strong></span>
-                <span class="preview-exit"><svg aria-hidden="true"><use href="./assets/icons.svg#exit"></use></svg> Exit game</span>
-              </div>
-              <div class="settings-preview__cards" aria-hidden="true">
-                <span class="preview-card preview-card--back"><svg aria-hidden="true"><use href="./assets/icons.svg#laptop"></use></svg></span>
-                <span id="preview-motif" class="preview-card preview-card--front"><img src="./assets/cards/da-projects/ramen-bowl.png" alt="Ramen bowl" /></span>
-              </div>
-            </aside>
+            <div class="settings-form__preview-column">
+              <aside class="settings-preview" aria-label="Theme preview">
+                <img id="settings-preview-image" src="./img/settings-preview/Theme%20Visual%20(1).png" alt="DA Projects theme preview" width="460" height="412" />
+              </aside>
 
-            <div class="settings-form__actions">
-              <span id="selected-theme" class="settings-form__value">DA Projects</span>
-              <span class="settings-form__separator" aria-hidden="true"></span>
-              <span id="selected-player" class="settings-form__value">Blue</span>
-              <span class="settings-form__separator" aria-hidden="true"></span>
-              <span id="selected-board-size" class="settings-form__value">16 cards</span>
-              <span class="settings-form__separator" aria-hidden="true"></span>
-              <span id="selected-layout" class="settings-form__value">Light</span>
-              <button class="start-button" type="submit"><svg aria-hidden="true"><use href="./assets/icons.svg#start"></use></svg> Start</button>
+              <div class="settings-form__actions">
+                <span id="selected-theme" class="settings-form__value">DA Projects</span>
+                <span class="settings-form__separator" aria-hidden="true"></span>
+                <span id="selected-player" class="settings-form__value">Blue</span>
+                <span class="settings-form__separator" aria-hidden="true"></span>
+                <span id="selected-board-size" class="settings-form__value">16 cards</span>
+                <button class="start-button" type="submit">
+                  <img class="start-button__image start-button__image--default" src="./assets/original-icons/start-button/Property%201=default.png" alt="" />
+                  <img class="start-button__image start-button__image--hover" src="./assets/original-icons/start-button/Property%201=hover.png" alt="" />
+                  <span class="visually-hidden">Start</span>
+                </button>
+              </div>
+              <p id="settings-feedback" class="settings-form__feedback" role="status" aria-live="polite"></p>
             </div>
-            <p id="settings-feedback" class="settings-form__feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
       </section>
@@ -91,24 +82,45 @@
         <h2 id="game-title" class="visually-hidden">Memory board</h2>
         <header class="game-status">
           <div class="game-status__scores">
-            <span class="score score--orange"><svg class="standard-player-symbol" aria-hidden="true"><use href="./assets/icons.svg#pawn"></use></svg><img class="code-vibes-player-symbol" src="./assets/original-icons/code-vibes-player-symbol/player-orange.png" alt="" /><strong id="orange-score">0</strong></span>
-            <span class="score score--blue"><svg class="standard-player-symbol" aria-hidden="true"><use href="./assets/icons.svg#pawn"></use></svg><img class="code-vibes-player-symbol" src="./assets/original-icons/code-vibes-player-symbol/player-blue.png" alt="" /><strong id="blue-score">0</strong></span>
+            <span class="score score--blue"><img class="standard-player-symbol" src="./assets/original-icons/standard-player-symbol/chess_pawn%20(1).png" alt="" /><img class="code-vibes-player-symbol" src="./assets/original-icons/code-vibes-player-symbol/player-blue.png" alt="" /><span class="score__name">Blue</span><strong id="blue-score">0</strong></span>
+            <span class="score score--orange"><img class="standard-player-symbol" src="./assets/original-icons/standard-player-symbol/chess_pawn.png" alt="" /><img class="code-vibes-player-symbol" src="./assets/original-icons/code-vibes-player-symbol/player-orange.png" alt="" /><span class="score__name">Orange</span><strong id="orange-score">0</strong></span>
           </div>
-          <p class="current-player-label">Current player: <strong id="current-player" class="player-badge"><svg class="standard-player-symbol" aria-hidden="true"><use href="./assets/icons.svg#pawn"></use></svg><img class="code-vibes-player-symbol code-vibes-player-symbol--blue" src="./assets/original-icons/code-vibes-player-symbol/player-blue.png" alt="" /><img class="code-vibes-player-symbol code-vibes-player-symbol--orange" src="./assets/original-icons/code-vibes-player-symbol/player-orange.png" alt="" /><span class="visually-hidden">Blue</span></strong></p>
-          <button id="exit-button" class="exit-button" type="button"><svg aria-hidden="true"><use href="./assets/icons.svg#exit"></use></svg> Exit game</button>
+          <p class="current-player-label">Current player: <strong id="current-player" class="player-badge score--blue"><img class="standard-player-symbol standard-player-symbol--blue" src="./assets/original-icons/standard-player-symbol/chess_pawn%20(1).png" alt="" /><img class="standard-player-symbol standard-player-symbol--orange" src="./assets/original-icons/standard-player-symbol/chess_pawn.png" alt="" /><img class="code-vibes-player-symbol code-vibes-player-symbol--blue" src="./assets/original-icons/code-vibes-player-symbol/player-blue.png" alt="" /><img class="code-vibes-player-symbol code-vibes-player-symbol--orange" src="./assets/original-icons/code-vibes-player-symbol/player-orange.png" alt="" /><span class="visually-hidden">Blue</span></strong></p>
+          <button id="exit-button" class="exit-button" type="button">
+            <img class="exit-button__image exit-button__image--code-vibes exit-button__image--default" src="./assets/original-icons/exit-button/code-vibes/Property%201=Default.png" alt="" />
+            <img class="exit-button__image exit-button__image--code-vibes exit-button__image--hover" src="./assets/original-icons/exit-button/code-vibes/Property%201=hover.png" alt="" />
+            <img class="exit-button__image exit-button__image--gaming exit-button__image--default" src="./assets/original-icons/exit-button/gaming/Property%201=Default.png" alt="" />
+            <img class="exit-button__image exit-button__image--gaming exit-button__image--hover" src="./assets/original-icons/exit-button/gaming/Property%201=hover.png" alt="" />
+            <img class="exit-button__image exit-button__image--da-projects exit-button__image--default" src="./assets/original-icons/exit-button/da-projects/Property%201=default%20%281%29.png" alt="" />
+            <img class="exit-button__image exit-button__image--da-projects exit-button__image--hover" src="./assets/original-icons/exit-button/da-projects/Property%201=hover%20%281%29.png" alt="" />
+            <img class="exit-button__image exit-button__image--food exit-button__image--default" src="./assets/original-icons/exit-button/food/Property%201=Default%20%282%29.png" alt="" />
+            <img class="exit-button__image exit-button__image--food exit-button__image--hover" src="./assets/original-icons/exit-button/food/Property%201=hover%20%282%29.png" alt="" />
+            <span class="visually-hidden">Exit game</span>
+          </button>
         </header>
         <div id="game-board" class="game-board" role="group" aria-label="Memory cards"></div>
 
         <dialog id="exit-dialog" class="exit-dialog" aria-labelledby="exit-dialog-title">
           <div class="exit-dialog__content">
-            <p class="exit-dialog__eyebrow">Game paused</p>
-            <h2 id="exit-dialog-title">Exit game?</h2>
-            <p>Your current round will be lost.</p>
+            <h2 id="exit-dialog-title">Are you sure you want to quit the game?</h2>
             <div class="exit-dialog__actions">
-              <button id="back-to-game-button" class="back-to-game-button" type="button">No, back to game</button>
+              <button id="back-to-game-button" class="back-to-game-button" type="button">
+                <img class="exit-popup-button__image exit-popup-button__image--code-vibes exit-popup-button__image--default" src="./assets/original-icons/exit-popup-buttons/code-vibes/Property%201=Default.png" alt="" />
+                <img class="exit-popup-button__image exit-popup-button__image--code-vibes exit-popup-button__image--hover" src="./assets/original-icons/exit-popup-buttons/code-vibes/Property%201=Hover.png" alt="" />
+                <img class="exit-popup-button__image exit-popup-button__image--gaming exit-popup-button__image--default" src="./assets/original-icons/exit-popup-buttons/gaming/Property%201=default%20%281%29.png" alt="" />
+                <img class="exit-popup-button__image exit-popup-button__image--gaming exit-popup-button__image--hover" src="./assets/original-icons/exit-popup-buttons/gaming/Property%201=hover%20%281%29.png" alt="" />
+                <img class="exit-popup-button__image exit-popup-button__image--da-projects exit-popup-button__image--default" src="./assets/original-icons/exit-popup-buttons/da-projects/Property%201=default%20%282%29.png" alt="" />
+                <img class="exit-popup-button__image exit-popup-button__image--da-projects exit-popup-button__image--hover" src="./assets/original-icons/exit-popup-buttons/da-projects/Property%201=hover%20%282%29.png" alt="" />
+                <img class="exit-popup-button__image exit-popup-button__image--food exit-popup-button__image--default" src="./assets/original-icons/exit-popup-buttons/food/Property%201=Default%20%283%29.png" alt="" />
+                <img class="exit-popup-button__image exit-popup-button__image--food exit-popup-button__image--hover" src="./assets/original-icons/exit-popup-buttons/food/Property%201=hover%20%283%29.png" alt="" />
+                <span class="visually-hidden">Back to game</span>
+              </button>
               <button id="confirm-exit-button" class="confirm-exit-button" type="button">
-                <svg aria-hidden="true"><use href="./assets/icons.svg#exit"></use></svg>
-                Exit game
+                <img class="confirm-exit-button__border" src="./assets/original-icons/exit-popup-buttons/food/Property%201=border.png" alt="" />
+                <span class="theme-label theme-label--code-vibes">Exit game</span>
+                <span class="theme-label theme-label--gaming">Yes, quit game</span>
+                <span class="theme-label theme-label--da-projects">Exit game</span>
+                <span class="theme-label theme-label--food">EXIT GAME</span>
               </button>
             </div>
           </div>
@@ -119,8 +131,8 @@
             <h2 id="game-over-title" tabindex="-1">Game over</h2>
             <p>Final score</p>
             <div class="final-score" aria-label="Final score">
-              <span class="score score--blue"><svg class="standard-player-symbol" aria-hidden="true"><use href="./assets/icons.svg#pawn"></use></svg><img class="code-vibes-player-symbol" src="./assets/original-icons/code-vibes-player-symbol/player-blue.png" alt="" />Blue <strong id="final-blue-score">0</strong></span>
-              <span class="score score--orange"><svg class="standard-player-symbol" aria-hidden="true"><use href="./assets/icons.svg#pawn"></use></svg><img class="code-vibes-player-symbol" src="./assets/original-icons/code-vibes-player-symbol/player-orange.png" alt="" />Orange <strong id="final-orange-score">0</strong></span>
+              <span class="score score--blue"><img class="standard-player-symbol" src="./assets/original-icons/standard-player-symbol/chess_pawn%20(1).png" alt="" /><img class="code-vibes-player-symbol" src="./assets/original-icons/code-vibes-player-symbol/player-blue.png" alt="" />Blue <strong id="final-blue-score">0</strong></span>
+              <span class="score score--orange"><img class="standard-player-symbol" src="./assets/original-icons/standard-player-symbol/chess_pawn.png" alt="" /><img class="code-vibes-player-symbol" src="./assets/original-icons/code-vibes-player-symbol/player-orange.png" alt="" />Orange <strong id="final-orange-score">0</strong></span>
             </div>
           </section>
           <section class="result-card">
