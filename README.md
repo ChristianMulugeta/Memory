@@ -1,61 +1,43 @@
 # Memory
 
-Ein responsives Memory-Spiel für zwei Personen. Vor einer Runde lassen sich Theme, Startspieler und Spielfeldgröße auswählen.
+A two-player card matching game built with **TypeScript, SCSS and Vite**. Players share one device, choose a theme and take turns finding pairs.
 
-## Live-Demo
+[Live demo](https://christian-mulugeta.developerakademie.net/)
 
-[christian-mulugeta.developerakademie.net](https://christian-mulugeta.developerakademie.net/)
+## Play a round
 
-## Funktionen
+- Preview a theme and choose **Code Vibes**, **Gaming**, **DA Projects** or **Food**.
+- Pick a 4 × 4, 4 × 6 or 6 × 6 board and choose the starting player.
+- Turn over two cards. While the pair is being compared, further selections are locked to prevent an extra card from changing the result.
+- Follow the scores and turn indicator. The final screen shows the winner or a draw. Leaving a round early requires confirmation.
 
-- vier Themes: Code Vibes, Gaming, DA Projects und Food
-- Spielfelder mit 4 × 4, 4 × 6 oder 6 × 6 Karten
-- zwei Spieler mit Punktestand und Anzeige des aktuellen Spielers
-- Paarerkennung, Klicksperre während des Vergleichs und Spielerwechsel
-- Ergebnisanzeige für Sieg oder Gleichstand sowie Rückkehr zum Start
-- Rückfrage vor dem Verlassen einer laufenden Runde und Rückkehr zu den Einstellungen
-- Vorschau beim Darüberfahren über die Game Themes
-- Tastaturbedienung, sichtbare Fokuszustände und responsive Darstellung
+The interface supports keyboard input, visible focus indicators, responsive layouts and reduced motion preferences. Fonts are served locally.
 
-## Lokale Entwicklung
+## Run locally
 
-Voraussetzung ist eine aktuelle Node.js-Version.
+Use a current version of Node.js. From the project root, run:
 
-```powershell
+```sh
 npm install
 npm run dev
 ```
 
-Vite zeigt anschließend die lokale Adresse im Terminal an. Die ursprüngliche `index.html` darf nicht direkt mit einer einfachen Live-Server-Erweiterung geöffnet werden, weil TypeScript und SCSS zuerst verarbeitet werden müssen.
+Open the URL printed by Vite. Vite processes TypeScript and SCSS, so opening the source HTML directly skips a required step.
 
-## Tests und Build
+## Tests and deployment
 
-```powershell
+```sh
 npm test
 npm run build
 ```
 
-Der Produktions-Build liegt danach in `dist/`. Die Vite-Konfiguration erzeugt relative Pfade, damit die Website auch in einem Unterordner eines Webservers funktioniert.
+The [logic tests](tests/) use the Node.js test runner and include a regression test for delayed card comparisons.
 
-Für die Veröffentlichung wird der **Inhalt** von `dist/` in das Webverzeichnis geladen. `index.html`, `favicon.svg` und der Ordner `assets/` müssen dort auf derselben Ebene liegen.
+Deploy the **contents** of `dist/` with `index.html`, `favicon.svg` and `assets/` at the same level. Relative paths allow deployment under a subdirectory.
 
-## Technologien
+## Project structure
 
-- semantisches HTML
-- SCSS
-- TypeScript
-- Vite
-- Node.js Test Runner
-
-## Projektstruktur
-
-- `src/`: TypeScript-Typen, feste Spieldaten und Spiellogik
-- `scss/`: Stylesheet der App
-- `public/assets/cards/`: die 18 Karten-Komponenten jedes Themes
-- `scss/assets/`: von Vite gebündelte Schriftarten und Ergebniseffekte
-- `design/`: bereitgestellte Designvorlagen
-- `tests/`: automatisierte Logiktests
-
-## Optionale Erweiterungen
-
-Über die Pflichtanforderungen hinaus enthält das Projekt vier Themes, drei Spielfeldgrößen, lokale Schriftarten, eine responsive Darstellung, reduzierte Animationen bei entsprechender Systemeinstellung, eine Ergebnisanzeige mit Konfetti sowie einen automatisierten Regressionstest für verzögerte Kartenvergleiche.
+- [src/](src/) — TypeScript types, game data and logic
+- [scss/](scss/) — styles, bundled fonts and result effects
+- [public/assets/cards/](public/assets/cards/) — 18 card designs per theme
+- [design/](design/) — supplied design references
