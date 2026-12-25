@@ -2,7 +2,7 @@
 
 A two-player card matching game built with **TypeScript, SCSS and Vite**. Players share one device, choose a theme and take turns finding pairs.
 
-[Live demo](https://christian-mulugeta.developerakademie.net/)
+[Live demo](https://christianmulugeta.github.io/Memory/)
 
 ## Play a round
 
