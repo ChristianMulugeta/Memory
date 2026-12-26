@@ -4,6 +4,10 @@ A two-player card matching game built with **TypeScript, SCSS and Vite**. Player
 
 [Live demo](https://christianmulugeta.github.io/Memory/)
 
+## Screenshots
+
+![Four matched pairs on a 4 × 4 food board with blue leading 4–0](docs/screenshots/food.webp)
+
 ## Play a round
 
 - Preview a theme and choose **Code Vibes**, **Gaming**, **DA Projects** or **Food**.
